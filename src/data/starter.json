@@ -1,0 +1,387 @@
+{
+  "profile": {
+    "id": 1,
+    "name": "Joanna Mariya James",
+    "role_line": "Computer Science Engineering student",
+    "headline": "Somewhere between *building things* and chasing *the horizon.*",
+    "intro": "Currently learning, building, exploring and figuring things out — one project at a time.",
+    "about_heading": "More than the things I build.",
+    "about_body": "I study computer science engineering, and the part that holds my attention is underneath: how a system actually works, the logic behind it, and what happens when I try to build it and apply it to a practical problem.\n\nAviation is a big part of who I am — the flights drifting behind this page are for that. Aircraft, aerodynamics, performance, the engineering that keeps something in the air: I want to understand all of it.\n\nAway from the screen I cycle and run, training towards Ironman and marathon goals. I play guitar. I read. I like picking up skills I do not have yet.\n\nThe common thread is simple: I like having something to figure out, and something to work towards.",
+    "statements": [
+      "Interested in how things work.",
+      "Always working towards something."
+    ],
+    "details": [
+      {
+        "label": "Studying",
+        "value": "Computer Science Engineering"
+      },
+      {
+        "label": "Off the clock",
+        "value": "Cycling, running, guitar, books"
+      },
+      {
+        "label": "Curious about",
+        "value": "Flight, radar, computer vision, AI"
+      }
+    ],
+    "portrait_path": null,
+    "portrait_alt": "",
+    "gallery": [],
+    "closing_line": "Always building something. Always chasing something.",
+    "email": "",
+    "location": "",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "timeline": [
+    {
+      "id": "00000000-0000-4000-8200-000000000006",
+      "published": true,
+      "sort_order": 60,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "title": "IronPulse",
+      "category": "Project",
+      "description": "A workout and Ironman training tracker, built around endurance and Ironman preparation.",
+      "month": null,
+      "year": null,
+      "image_path": null,
+      "image_alt": "",
+      "technologies": [],
+      "links": []
+    },
+    {
+      "id": "00000000-0000-4000-8200-000000000008",
+      "published": true,
+      "sort_order": 80,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "title": "Interject",
+      "category": "Project",
+      "description": "",
+      "month": null,
+      "year": null,
+      "image_path": null,
+      "image_alt": "",
+      "technologies": [],
+      "links": []
+    }
+  ],
+  "skills": [
+    {
+      "id": "00000000-0000-4000-8300-000000000001",
+      "published": true,
+      "sort_order": 10,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "C",
+      "group_name": "Programming",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000002",
+      "published": true,
+      "sort_order": 20,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Python",
+      "group_name": "Programming",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000003",
+      "published": true,
+      "sort_order": 30,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Java",
+      "group_name": "Programming",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000004",
+      "published": true,
+      "sort_order": 40,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "JavaScript",
+      "group_name": "Programming",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000005",
+      "published": true,
+      "sort_order": 50,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "React",
+      "group_name": "Web Development",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000006",
+      "published": true,
+      "sort_order": 60,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Node.js",
+      "group_name": "Web Development",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000007",
+      "published": true,
+      "sort_order": 70,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "HTML",
+      "group_name": "Web Development",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000008",
+      "published": true,
+      "sort_order": 80,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "CSS",
+      "group_name": "Web Development",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000009",
+      "published": true,
+      "sort_order": 90,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Vite",
+      "group_name": "Web Development",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000010",
+      "published": true,
+      "sort_order": 100,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Git",
+      "group_name": "Tools and Platforms",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000011",
+      "published": true,
+      "sort_order": 110,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "GitHub",
+      "group_name": "Tools and Platforms",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000012",
+      "published": true,
+      "sort_order": 120,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "VS Code",
+      "group_name": "Tools and Platforms",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000013",
+      "published": true,
+      "sort_order": 130,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Supabase",
+      "group_name": "Tools and Platforms",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000014",
+      "published": true,
+      "sort_order": 140,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Firebase",
+      "group_name": "Tools and Platforms",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000015",
+      "published": true,
+      "sort_order": 150,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Vercel",
+      "group_name": "Tools and Platforms",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000016",
+      "published": true,
+      "sort_order": 160,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Render",
+      "group_name": "Tools and Platforms",
+      "status": "worked",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000017",
+      "published": true,
+      "sort_order": 170,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Data Structures and Algorithms",
+      "group_name": "Areas of Interest",
+      "status": "interest",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000018",
+      "published": true,
+      "sort_order": 180,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Object-oriented programming",
+      "group_name": "Areas of Interest",
+      "status": "interest",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000019",
+      "published": true,
+      "sort_order": 190,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Embedded Systems",
+      "group_name": "Areas of Interest",
+      "status": "interest",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000020",
+      "published": true,
+      "sort_order": 200,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Artificial Intelligence",
+      "group_name": "Areas of Interest",
+      "status": "interest",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000021",
+      "published": true,
+      "sort_order": 210,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Computer Vision",
+      "group_name": "Areas of Interest",
+      "status": "interest",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000022",
+      "published": true,
+      "sort_order": 220,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Radar and Tracking Systems",
+      "group_name": "Areas of Interest",
+      "status": "interest",
+      "note": ""
+    },
+    {
+      "id": "00000000-0000-4000-8300-000000000023",
+      "published": true,
+      "sort_order": 230,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "name": "Aeronautical Engineering",
+      "group_name": "Areas of Interest",
+      "status": "interest",
+      "note": ""
+    }
+  ],
+  "hobbies": [
+    {
+      "id": "00000000-0000-4000-8400-000000000001",
+      "published": true,
+      "sort_order": 10,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "title": "Endurance",
+      "kicker": "Long way round",
+      "description": "Cycling, running and general fitness. I enjoy endurance sport and I am training towards Ironman and marathon-related goals.",
+      "topics": [
+        "Cycling",
+        "Running",
+        "Ironman goals",
+        "Marathon goals"
+      ],
+      "photos": []
+    },
+    {
+      "id": "00000000-0000-4000-8400-000000000003",
+      "published": true,
+      "sort_order": 30,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "title": "Music",
+      "kicker": "Six strings",
+      "description": "I play guitar, and I like exploring music.",
+      "topics": [
+        "Guitar",
+        "Listening",
+        "Exploring"
+      ],
+      "photos": []
+    },
+    {
+      "id": "00000000-0000-4000-8400-000000000004",
+      "published": true,
+      "sort_order": 40,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "title": "Reading",
+      "kicker": "Marginalia",
+      "description": "Books, ideas, and whatever subject has caught my interest.",
+      "topics": [
+        "Books",
+        "Ideas",
+        "New subjects"
+      ],
+      "photos": []
+    }
+  ],
+  "socials": [
+    {
+      "id": "00000000-0000-4000-8500-000000000001",
+      "published": true,
+      "sort_order": 10,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/joanna-mariya-james-14b1332a8/"
+    }
+  ]
+}

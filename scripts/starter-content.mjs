@@ -1,0 +1,96 @@
+// Single source of starter content. Run `node scripts/starter-content.mjs`
+// to regenerate src/data/starter.json and supabase/seed.sql.
+// Everything here comes from what the site owner supplied: no invented dates,
+// links, achievements or project details.
+import { writeFileSync } from 'node:fs'
+
+const stamp = '2026-01-01T00:00:00.000Z'
+const id = (group, n) => `00000000-0000-4000-8${group}00-${String(n).padStart(12, '0')}`
+const row = (group, n) => ({ id: id(group, n), published: true, sort_order: n * 10, created_at: stamp, updated_at: stamp })
+
+const profile = {
+  id: 1,
+  name: 'Joanna Mariya James',
+  role_line: 'Computer Science Engineering student',
+  headline: 'Somewhere between *building things* and chasing *the horizon.*',
+  intro: 'Currently learning, building, exploring and figuring things out — one project at a time.',
+  about_heading: 'More than the things I build.',
+  about_body: [
+    'I study computer science engineering, and the part that holds my attention is underneath: how a system actually works, the logic behind it, and what happens when I try to build it and apply it to a practical problem.',
+    'Aviation is a big part of who I am — the flights drifting behind this page are for that. Aircraft, aerodynamics, performance, the engineering that keeps something in the air: I want to understand all of it.',
+    'Away from the screen I cycle and run, training towards Ironman and marathon goals. I play guitar. I read. I like picking up skills I do not have yet.',
+    'The common thread is simple: I like having something to figure out, and something to work towards.',
+  ].join('\n\n'),
+  statements: ['Interested in how things work.', 'Always working towards something.'],
+  details: [
+    { label: 'Studying', value: 'Computer Science Engineering' },
+    { label: 'Off the clock', value: 'Cycling, running, guitar, books' },
+    { label: 'Curious about', value: 'Flight, radar, computer vision, AI' },
+  ],
+  portrait_path: null,
+  portrait_alt: '',
+  gallery: [],
+  closing_line: 'Always building something. Always chasing something.',
+  email: '',
+  location: '',
+  updated_at: stamp,
+}
+
+const entry = (n, title, category, description, extra = {}) => ({
+  ...row(2, n), title, category, description, month: null, year: null,
+  image_path: null, image_alt: '', technologies: [], links: [], ...extra,
+})
+
+const timeline = [
+  entry(6, 'IronPulse', 'Project', 'A workout and Ironman training tracker, built around endurance and Ironman preparation.'),
+  entry(8, 'Interject', 'Project', ''),
+]
+
+const groups = {
+  Programming: [['C'], ['Python'], ['Java'], ['JavaScript']],
+  'Web Development': [['React'], ['Node.js'], ['HTML'], ['CSS'], ['Vite']],
+  'Tools and Platforms': [['Git'], ['GitHub'], ['VS Code'], ['Supabase'], ['Firebase'], ['Vercel'], ['Render']],
+  'Areas of Interest': [['Data Structures and Algorithms'], ['Object-oriented programming'], ['Embedded Systems'], ['Artificial Intelligence'], ['Computer Vision'], ['Radar and Tracking Systems'], ['Aeronautical Engineering']],
+}
+let k = 0
+const skills = Object.entries(groups).flatMap(([group_name, list]) =>
+  list.map(([name]) => ({ ...row(3, ++k), name, group_name, status: group_name === 'Areas of Interest' ? 'interest' : 'worked', note: '' })))
+
+const hobby = (n, title, kicker, description, topics) => ({ ...row(4, n), title, kicker, description, topics, photos: [] })
+const hobbies = [
+  hobby(1, 'Endurance', 'Long way round', 'Cycling, running and general fitness. I enjoy endurance sport and I am training towards Ironman and marathon-related goals.', ['Cycling', 'Running', 'Ironman goals', 'Marathon goals']),
+  hobby(3, 'Music', 'Six strings', 'I play guitar, and I like exploring music.', ['Guitar', 'Listening', 'Exploring']),
+  hobby(4, 'Reading', 'Marginalia', 'Books, ideas, and whatever subject has caught my interest.', ['Books', 'Ideas', 'New subjects']),
+]
+
+const socials = [
+  { ...row(5, 1), label: 'LinkedIn', url: 'https://www.linkedin.com/in/joanna-mariya-james-14b1332a8/' },
+]
+
+const content = { profile, timeline, skills, hobbies, socials }
+writeFileSync(new URL('../src/data/starter.json', import.meta.url), JSON.stringify(content, null, 2) + '\n')
+
+const str = (v) => `'${v.replaceAll("'", "''")}'`
+const lit = (key, v) => {
+  if (v === null) return 'null'
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v)
+  if (typeof v === 'string') return str(v)
+  if (['links', 'details', 'gallery', 'photos'].includes(key)) return `${str(JSON.stringify(v))}::jsonb`
+  return v.length ? `array[${v.map(str).join(', ')}]::text[]` : `'{}'::text[]`
+}
+const insert = (table, rows) => rows.map((r) => {
+  const keys = Object.keys(r).filter((c) => c !== 'created_at' && c !== 'updated_at')
+  return `insert into public.${table} (${keys.join(', ')})\nvalues (${keys.map((c) => lit(c, r[c])).join(', ')})\non conflict (id) do nothing;`
+}).join('\n\n')
+
+writeFileSync(new URL('../supabase/seed.sql', import.meta.url), [
+  '-- Generated by scripts/starter-content.mjs. Safe to run more than once:',
+  '-- rows that already exist are left untouched.',
+  insert('profiles', [profile]),
+  insert('timeline_entries', timeline),
+  insert('skills', skills),
+  insert('hobbies', hobbies),
+  insert('social_links', socials),
+  '',
+].join('\n\n'))
+console.log('Wrote src/data/starter.json and supabase/seed.sql')
