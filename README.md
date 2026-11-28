@@ -6,9 +6,10 @@ A soft, playful portfolio with a public site and a private content dashboard at 
 
 | Page | What it shows |
 | --- | --- |
-| Home `/` | Name, intro, contact links, about text and skills, over a pastel map of drifting flights |
+| Home `/` | Name, intro, contact links (clicking the email copies it), about text and skills, over a pastel map of drifting flights |
 | Journey `/journey` | Milestones as colourful cards with a detail drawer; category filters and date sorting appear once there is something to filter or sort |
 | Interests `/interests` | A card for each hobby, with photos |
+| Contact `/contact` | Work email (click to copy), LinkedIn, X and Instagram |
 | `/admin` | Sign in, overview, add/edit/delete/publish/reorder content, image uploads |
 
 **The flights** are a nod to a love of aviation. They are decorative and simulated, appear on the home page only, and can be paused (they start paused under `prefers-reduced-motion`). Routes are in `src/features/radar/flights.ts`; outlines come from Natural Earth via `world-atlas`. Lines between India, Pakistan and China are disputed and not drawn.
@@ -169,6 +170,7 @@ Sign in at `/admin`. **Overview** shows published and draft counts, recent chang
 | --- | --- |
 | Change your name, headline, about text, photo, email | About and contact → Save changes |
 | Add LinkedIn, GitHub or other links | Social links → Add link → Publish |
+| Change the X or Instagram link | Social links → add one for the same site; it replaces the built-in one in `src/features/contact/links.ts` |
 | Say how well you know a skill | Skills → use the status menu on each row |
 | Create a new timeline filter | Type a new category on any milestone |
 | Reorder | Arrow buttons on each list (clear search and filters first) |

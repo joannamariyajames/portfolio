@@ -1,27 +1,24 @@
-import { Check, Copy, Mail } from 'lucide-react'
-import { useState } from 'react'
+import { Check, Mail } from 'lucide-react'
 import { SmartLink } from '../../components/ExtLink'
+import { useCopy } from '../../hooks/useCopy'
 import { isSafeUrl } from '../../lib/links'
 import type { Profile, SocialLink } from '../../types/content'
 
-function CopyButton({ text }: { text: string }) {
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setState('copied')
-    } catch {
-      setState('failed')
-    }
-    window.setTimeout(() => setState('idle'), 2500)
-  }
+/** Clicking the address copies it. */
+function EmailPill({ email }: { email: string }) {
+  const [state, copy] = useCopy(email)
+  const Icon = state === 'copied' ? Check : Mail
   return (
     <>
-      <button type="button" className="pill" onClick={copy}>
-        {state === 'copied' ? <Check aria-hidden size={18} /> : <Copy aria-hidden size={18} />}
-        <span>{state === 'copied' ? 'Copied!' : state === 'failed' ? 'Copy failed' : 'Copy email'}</span>
+      <button type="button" className="pill pill--main" onClick={copy} title="Click to copy">
+        <Icon aria-hidden size={18} />
+        {/* The address keeps its space, so the buttons beside it never jump. */}
+        <span className="swap">
+          <span className={state === 'idle' ? undefined : 'is-away'}><span className="sr-only">Copy email address </span>{email}</span>
+          {state !== 'idle' && <span aria-hidden="true">{state === 'copied' ? 'Copied!' : 'Copy failed'}</span>}
+        </span>
       </button>
-      <span className="sr-only" role="status">{state === 'copied' ? 'The email address is on your clipboard' : ''}</span>
+      <span className="sr-only" role="status">{state === 'copied' ? 'The email address is on your clipboard' : state === 'failed' ? 'The address could not be copied' : ''}</span>
     </>
   )
 }
@@ -33,12 +30,7 @@ export function ContactLinks({ profile, socials }: { profile: Profile; socials: 
       <h2 id="contact-title" className="mono">Say hi</h2>
       {profile.email || links.length > 0 ? (
         <ul>
-          {profile.email && (
-            <>
-              <li><a className="pill pill--main" href={`mailto:${profile.email}`}><Mail aria-hidden size={18} /><span>{profile.email}</span></a></li>
-              <li><CopyButton text={profile.email} /></li>
-            </>
-          )}
+          {profile.email && <li><EmailPill email={profile.email} /></li>}
           {links.map((l) => <li key={l.id}><SmartLink url={l.url} className="pill">{l.label}</SmartLink></li>)}
         </ul>
       ) : (

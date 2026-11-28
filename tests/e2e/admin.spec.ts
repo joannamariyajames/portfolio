@@ -313,13 +313,25 @@ test('profile and social links reach the public site', async ({ page }) => {
   const portrait = page.getByRole('img', { name: 'Portrait of Test Pilot' })
   await expect.poll(() => portrait.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
   const contact = page.locator('.contact')
-  await expect(contact.getByRole('link', { name: /hello@example.test/ })).toHaveAttribute('href', 'mailto:hello@example.test')
   await expect(contact.getByRole('link', { name: /Mastodon/ })).toHaveAttribute('href', 'https://example.test/in')
   await expect(contact.getByRole('link', { name: /GitHub/ })).toHaveAttribute('target', '_blank')
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-  await contact.getByRole('button', { name: 'Copy email' }).click()
+  await expect(contact.getByRole('button', { name: 'Copy email', exact: true })).toHaveCount(0)
+  const email = contact.getByRole('button', { name: 'Copy email address hello@example.test' })
+  const width = (await email.boundingBox())!.width
+  await email.click()
   await expect(contact.getByText('Copied!')).toBeVisible()
+  await expect(contact.getByRole('status')).toHaveText('The email address is on your clipboard')
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('hello@example.test')
+  expect((await contact.locator('.pill--main').boundingBox())!.width).toBe(width)
+  await expect(contact.getByText('Copied!')).toHaveCount(0, { timeout: 5000 })
+
+  await page.evaluate(() => navigator.clipboard.writeText(''))
+  await page.goto('/contact')
+  await page.getByRole('button', { name: /Work email/ }).click()
+  await expect(page.getByText('Copied!')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('hello@example.test')
+  await expect(page.getByRole('link', { name: /^Mastodon/ })).toHaveAttribute('href', 'https://example.test/in')
 })
 
 test.describe('failures are reported', () => {

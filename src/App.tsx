@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react'
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider, useRouteError } from 'react-router-dom'
 import { Failure, Loading } from './components/Status'
+import { Contact } from './features/contact/Contact'
 import { Home } from './features/home/Home'
 import { Interests } from './features/interests/Interests'
 import { Journey } from './features/journey/Journey'
@@ -26,8 +27,7 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       { path: '/journey', element: <Journey /> },
       { path: '/interests', element: <Interests /> },
-      // Contact details live on the landing page now; old links land there.
-      { path: '/contact', element: <Navigate to="/" replace /> },
+      { path: '/contact', element: <Contact /> },
       { path: '/projects/*', element: <Navigate to="/" replace /> },
       { path: '*', element: <NotFound /> },
     ],

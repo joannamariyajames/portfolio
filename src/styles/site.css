@@ -71,6 +71,9 @@ h1 em, h2 em { color: var(--pink-ink); font-size: 1.08em; letter-spacing: 0; }
 .pill span { min-width: 0; }
 .pill:hover { translate: -1px -2px; box-shadow: 5px 6px 0 var(--ink); background: var(--mint); }
 .pill--main { background: var(--pink); }
+.swap { display: grid; text-align: left; }
+.swap > * { grid-area: 1 / 1; }
+.swap > .is-away { visibility: hidden; }
 
 .more { padding-block: clamp(1.25rem, 5vh, 4rem) 4.5rem; }
 .more section + section { margin-top: 2.75rem; }
@@ -133,6 +136,19 @@ h1 em, h2 em { color: var(--pink-ink); font-size: 1.08em; letter-spacing: 0; }
 .tile:hover { rotate: 0deg; }
 .tile figure { aspect-ratio: 4 / 3; margin-bottom: 1.1rem; overflow: hidden; border: 2px solid var(--ink); border-radius: 1.2rem; }
 .tile h2 { margin-bottom: 0.5rem; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+
+.page--contact { background: radial-gradient(circle at 1px 1px, rgba(67, 53, 90, 0.16) 1.5px, transparent 0) 0 0 / 26px 26px, var(--lilac); }
+.reach { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); padding-bottom: 1.5rem; }
+.reach li { min-width: 0; }
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; width: 100%; height: 100%; min-height: 13rem; padding: 1.75rem; text-align: left; text-decoration: none; background: var(--pink); border: 3px solid var(--ink); border-radius: 2rem; box-shadow: 8px 8px 0 var(--ink); rotate: -1deg; transition: rotate 0.4s var(--bounce), translate 0.4s var(--bounce), box-shadow 0.3s; }
+.reach li:nth-child(4n + 2) .card { background: var(--butter); rotate: 1.2deg; }
+.reach li:nth-child(4n + 3) .card { background: var(--mint); }
+.reach li:nth-child(4n + 4) .card { background: var(--peach); rotate: 1deg; }
+.reach li .card:hover, .reach li .card:focus-visible { rotate: 0deg; translate: -2px -6px; box-shadow: 12px 14px 0 var(--ink); }
+.card > span { max-width: 100%; }
+.card__name { font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.card__detail { font-size: 1.05rem; font-weight: 600; }
+.card__action { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; padding: 0.4rem 1rem; background: var(--ink); color: var(--paper); border-radius: 99px; font-weight: 700; font-size: 0.88rem; }
 
 /* ---------- Milestone drawer ---------- */
 .dialog--sheet { place-items: stretch end; }

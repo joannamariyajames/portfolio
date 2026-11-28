@@ -1,3 +1,4 @@
+import { contactLinks, handle } from '../../src/features/contact/links'
 import { describe, expect, it } from 'vitest'
 import starter from '../../src/data/starter.json'
 import { hobbySchema, profileSchema, skillSchema, timelineSchema } from '../../src/features/admin/schemas'
@@ -126,5 +127,18 @@ describe('starter content honesty', () => {
     const entry = { ...starter.timeline[0], technologies: ['C'] } as TimelineEntry
     expect(relatedTo('c', [entry])).toHaveLength(1)
     expect(relatedTo('CSS', [entry])).toEqual([])
+  })
+})
+
+describe('contact page links', () => {
+  it('fills in X and Instagram when the dashboard has neither', () => {
+    expect(contactLinks([]).map((l) => handle(l.url))).toEqual(['@bananajoannana', '@joannamariyajames'])
+  })
+  it('lets a dashboard link replace the built-in one for the same site', () => {
+    const own = { label: 'Twitter', url: 'https://twitter.com/someoneelse' }
+    expect(contactLinks([own]).map((l) => l.label)).toEqual(['Twitter', 'Instagram'])
+  })
+  it('drops unsafe addresses', () => {
+    expect(contactLinks([{ label: 'Bad', url: 'javascript:alert(1)' }]).map((l) => l.label)).not.toContain('Bad')
   })
 })

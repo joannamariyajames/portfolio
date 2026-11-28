@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test'
 import starter from '../../src/data/starter.json' with { type: 'json' }
 import { expect, noSideScroll, test } from './helpers'
 
-const PAGES = [['Home', '/'], ['Journey', '/journey'], ['Interests', '/interests']] as const
+const PAGES = [['Home', '/'], ['Journey', '/journey'], ['Interests', '/interests'], ['Contact', '/contact']] as const
 const NAME = /Joanna\s+Mariya\s+James/
 
 const sky = (page: Page) => page.locator('.sky canvas')
@@ -57,7 +57,7 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 640], [1051, 70
 }
 
 test('flights appear on the landing page only', async ({ page }) => {
-  for (const path of ['/journey', '/interests', '/missing']) {
+  for (const path of ['/journey', '/interests', '/contact', '/missing']) {
     await page.goto(path)
     await expect(page.locator('h1')).toBeVisible()
     await expect(page.locator('canvas')).toHaveCount(0)
@@ -123,8 +123,18 @@ test('interests show every published hobby', async ({ page }) => {
   for (const hobby of starter.hobbies) await expect(page.getByRole('heading', { name: hobby.title })).toBeAttached()
 })
 
+test('contact page: LinkedIn, X and Instagram', async ({ page }) => {
+  await page.goto('/contact')
+  await expect(page.locator('.card')).toHaveCount(3)
+  for (const [name, url] of [['LinkedIn', starter.socials[0].url], ['X \\(Twitter\\)', 'https://x.com/bananajoannana'], ['Instagram', 'https://www.instagram.com/joannamariyajames/']]) {
+    const link = page.getByRole('link', { name: new RegExp(`^${name}`) })
+    await expect(link).toHaveAttribute('href', url)
+    await expect(link).toHaveAttribute('target', '_blank')
+  }
+})
+
 test('routes: old links, 404 and admin notice', async ({ page }) => {
-  for (const old of ['/projects/ironpulse', '/contact']) {
+  for (const old of ['/projects/ironpulse']) {
     await page.goto(old)
     await expect(page).toHaveURL(/4310\/$/)
   }
@@ -220,7 +230,7 @@ test('reduced motion: flights start paused and can be played', async ({ page }) 
   expect(await pixels(page)).not.toBe(still)
 })
 
-for (const [label, path, width] of [['home', '/', 1440], ['home on a phone', '/', 375], ['journey', '/journey', 1440], ['interests', '/interests', 1100], ['not found', '/missing', 1440], ['admin notice', '/admin', 1440]] as const) {
+for (const [label, path, width] of [['home', '/', 1440], ['home on a phone', '/', 375], ['journey', '/journey', 1440], ['interests', '/interests', 1100], ['contact', '/contact', 1440], ['contact on a phone', '/contact', 375], ['not found', '/missing', 1440], ['admin notice', '/admin', 1440]] as const) {
   test(`accessibility scan: ${label}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
